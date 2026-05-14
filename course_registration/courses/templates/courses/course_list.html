@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Course List</h2>
+
+{% comment %} <a href="{% url 'course_create' %}">Add Course</a> {% endcomment %}
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Course Name</th>
+        <th>Course Code</th>
+        <th>Course Unit</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.course_name }}</td>
+        <td>{{ course.course_code }}</td>
+        <td>{{ course.course_unit }}</td>
+
+        <td>
+        <button class="btn-edit">
+            <a href="{% url 'course_update' course.id %}">
+              <strong>  Edit</strong>
+            </a>
+        </button>
+
+            
+        <button class="btn-delete">  
+            <a href="{% url 'course_delete' course.id %}">
+               <strong> Delete </strong>
+            </a>
+        </button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{% url 'register_student' %}">
+    Register Student
+</a>
+
+{% endblock %}
